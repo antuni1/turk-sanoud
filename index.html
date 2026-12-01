@@ -229,6 +229,20 @@
       0 20px 70px rgba(0,0,0,0.9),
       0 0 60px rgba(160,0,0,0.5);
   }
+  
+  /* Overlay to hide YouTube channel name/avatar */
+  .video-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: linear-gradient(to bottom, #000 30%, transparent 100%);
+    z-index: 10;
+    pointer-events: none;
+  }
+
   .video-frame iframe {
     width: 100%; height: 100%; border: 0; display: block;
   }
@@ -293,18 +307,6 @@
     transition: opacity 0.3s;
   }
   .notes-msg.show { opacity: 1; }
-
-  .back-link {
-    margin-top: 10px;
-    background: none;
-    border: none;
-    color: #8a7550;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .back-link:hover { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -332,9 +334,13 @@
 <!-- ============ Stage 2: Video ============ -->
 <section id="stage2" class="stage">
   <div class="stage-inner">
+    <!-- Button above the video -->
+    <button id="finishVideoBtn" class="btn ghost" style="margin-bottom: 15px;">Finish the Video</button>
+    
     <div class="video-frame">
+      <!-- URL with no mute, youtube-nocookie to reduce tracking UI, modestbranding -->
       <iframe id="ytPlayer"
-              src="https://www.youtube.com/embed/-9bd_CaA3A8?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&showinfo=0&iv_load_policy=3"
+              src="https://www.youtube-nocookie.com/embed/-9bd_CaA3A8?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&showinfo=0&iv_load_policy=3"
               allow="autoplay; encrypted-media; fullscreen"
               allowfullscreen></iframe>
     </div>
@@ -384,7 +390,6 @@
       You have left the palace of Anthony Delany Muchado.<br>
       The door is closed... but it never truly locks.
     </p>
-    <button class="back-link" onclick="showStage('stage4')">Return</button>
   </div>
 </section>
 
@@ -442,7 +447,6 @@
     player = new YT.Player('ytPlayer', {
       events: {
         'onStateChange': function (event) {
-          // Only transition to Stage 3 (Name) when the video ENDS
           if (event.data === YT.PlayerState.ENDED) {
             showStage('stage3');
           }
@@ -457,6 +461,11 @@
     if (apiReady) {
       initPlayer();
     }
+  });
+
+  // Finish Video Button
+  document.getElementById('finishVideoBtn').addEventListener('click', function () {
+    showStage('stage3');
   });
 
   document.getElementById('nameForm').addEventListener('submit', function (e) {
