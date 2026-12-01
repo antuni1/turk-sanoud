@@ -1,324 +1,117 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ترك سانود | TURK SANOUD</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Share+Tech+Mono&display=swap');
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: #000;
-            color: #fff;
-            font-family: 'Cairo', sans-serif;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* --- الشاشة الرئيسية --- */
-        #main-menu {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            width: 100%;
-            height: 100%;
-            background-image: url('bg.jpg'); /* حط اسم صورتك هنا */
-            background-size: cover;
-            background-position: center;
-            position: absolute;
-            top: 0; left: 0;
-            z-index: 10;
-        }
-        #main-menu::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            z-index: -1;
-        }
-        .main-title {
-            font-size: 4rem;
-            color: #ff0000;
-            text-shadow: 0 0 30px #ff0000;
-            margin-bottom: 20px;
-            font-weight: 900;
-        }
-        .btn {
-            background: transparent;
-            border: 2px solid #ff0000;
-            color: #ff0000;
-            padding: 15px 40px;
-            font-size: 1.5rem;
-            font-family: 'Cairo', sans-serif;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
-            border-radius: 5px;
-        }
-        .btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 40px #ff0000; }
-        
-        .btn-green {
-            border-color: #00ff00; color: #000; background: #00ff00;
-            box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
-        }
-        .btn-green:hover { background: #00cc00; box-shadow: 0 0 40px #00ff00; border-color: #00cc00;}
-
-        /* --- شاشة الرادار --- */
-        #radar-screen {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            position: absolute;
-            top: 0; left: 0;
-            z-index: 5;
-        }
-        .radar-container {
-            position: relative;
-            width: 320px;
-            height: 320px;
-            border-radius: 50%;
-            border: 3px solid #00ff00;
-            background: radial-gradient(circle, rgba(0,50,0,1) 0%, rgba(0,20,0,1) 100%);
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.2);
-            overflow: hidden;
-            margin-bottom: 30px;
-        }
-        .radar-circle {
-            position: absolute;
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            border-radius: 50%;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .circle-1 { width: 70%; height: 70%; }
-        .circle-2 { width: 40%; height: 40%; }
-        .circle-3 { width: 10%; height: 10%; }
-        .radar-line-x, .radar-line-y { position: absolute; background: rgba(0, 255, 0, 0.3); }
-        .radar-line-x { width: 100%; height: 1px; top: 50%; left: 0; }
-        .radar-line-y { width: 1px; height: 100%; top: 0; left: 50%; }
-        
-        .radar-sweep {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 255, 0, 0.6) 30deg, transparent 60deg);
-            animation: sweep 3s linear infinite;
-            transform-origin: center;
-        }
-        @keyframes sweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* الأجهزة */
-        .device {
-            position: absolute;
-            width: 35px; height: 35px;
-            background: rgba(0, 255, 0, 0.8);
-            border: 2px solid #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-            opacity: 0;
-            transform: scale(0);
-            transition: all 0.3s ease-out;
-            box-shadow: 0 0 15px #00ff00;
-            z-index: 10;
-            transform: translate(-50%, -50%);
-        }
-        .device.show { opacity: 1; transform: scale(1); animation: pulse 1.5s infinite alternate; }
-        @keyframes pulse { 0% { box-shadow: 0 0 10px #00ff00; } 100% { box-shadow: 0 0 30px #00ff00, 0 0 10px #fff; } }
-        
-        .device.selected {
-            background: #ff0000;
-            border-color: #fff;
-            box-shadow: 0 0 30px #ff0000;
-        }
-
-        #action-panel { display: none; margin-top: 20px; }
-
-        /* --- شاشة التحذير --- */
-        #alert-screen {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(150, 0, 0, 0.95);
-            z-index: 999;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            animation: flash 0.5s infinite alternate;
-        }
-        .alert-box {
-            background: rgba(0, 0, 0, 0.85);
-            padding: 30px;
-            border: 3px solid #ff0000;
-            border-radius: 15px;
-            box-shadow: 0 0 50px #ff0000;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            width: 90%;
-            max-width: 400px;
-        }
-        .alert-box h1 { font-size: 2.5rem; color: #ff0000; text-shadow: 0 0 20px #ff0000; margin-bottom: 10px; }
-        .alert-box p { font-size: 1.2rem; color: #fff; margin-bottom: 10px; }
-        
-        .alert-box .btn { border-color: #fff; color: #fff; box-shadow: none; font-size: 1.2rem; padding: 10px 20px; }
-        .alert-box .btn:hover { background: #fff; color: #000; }
-        .alert-box .btn.danger { border-color: #ff0000; color: #ff0000; }
-        .alert-box .btn.danger:hover { background: #ff0000; color: #fff; }
-
-        @keyframes flash { 0% { background: rgba(150, 0, 0, 0.95); } 100% { background: rgba(255, 0, 0, 0.95); } }
-
-        #youtube-player { position: absolute; top: -9999px; left: -9999px; }
-        .status-text {
-            color: #00ff00;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Man. The Empire.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000;
+    overflow: hidden; /* يمنع السكرول في الجوال */
+  }
+  
+  /* إعدادات الخلفية */
+  .bg-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('bg.jpg'); /* اسم صورة البوستر */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+  }
+  
+  /* تعتيم خفيف عشان يبرز الزر */
+  .overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: -1;
+  }
+  
+  /* المحتوى */
+  .content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* الزر يكون تحت */
+    align-items: center;
+    padding: 40px 20px;
+    padding-bottom: env(safe-area-inset-bottom, 50px); /* يراعي شريط الآيفون */
+  }
+  
+  /* الزر */
+  .btn {
+    background: rgba(180, 0, 0, 0.85);
+    color: #fff;
+    border: 2px solid #ff0000;
+    padding: 16px 50px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    box-shadow: 0 0 15px rgba(255,0,0,0.5);
+    transition: all 0.2s;
+    animation: pulse 2s infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .btn:active {
+    transform: scale(0.92);
+    background: rgba(255, 0, 0, 1);
+  }
+  
+  @keyframes pulse {
+    0% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+    50% { box-shadow: 0 0 30px rgba(255,0,0,0.9); }
+    100% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+  }
+  
+  #status {
+    margin-top: 15px;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 1px 1px 3px #000;
+    text-align: center;
+    min-height: 20px;
+  }
+</style>
 </head>
 <body>
 
-    <div id="main-menu">
-        <div class="main-title">ترك سانود</div>
-        <button class="btn" onclick="startRadar()">دخول النظام</button>
-    </div>
+  <div class="bg-container"></div>
+  <div class="overlay"></div>
 
-    <div id="radar-screen">
-        <div class="status-text" id="scan-status">جاري البحث عن أجهزة...</div>
-        
-        <div class="radar-container" id="radar-container">
-            <div class="radar-circle circle-1"></div>
-            <div class="radar-circle circle-2"></div>
-            <div class="radar-circle circle-3"></div>
-            <div class="radar-line-x"></div>
-            <div class="radar-line-y"></div>
-            <div class="radar-sweep"></div>
-        </div>
+  <div class="content">
+    <button class="btn" id="startBtn">START</button>
+    <div id="status"></div>
+  </div>
 
-        <div id="action-panel">
-            <button class="btn btn-green" onclick="triggerPrank()">بدء التحذير</button>
-        </div>
-    </div>
+  <!-- هنا تحط اسم ملف الصوت -->
+  <audio id="snd" src="sound.mp3" preload="auto"></audio>
 
-    <div id="alert-screen">
-        <div class="alert-box">
-            <h1>تحذير أمني</h1>
-            <p>تم اختراق الأجهزة المحددة!</p>
-            
-            <button class="btn" onclick="playSound()">تشغيل الصوت (مستمر)</button>
-            <button class="btn danger" onclick="stopSound()">إيقاف المقطع</button>
-            <button class="btn" onclick="returnHome()">رجوع للرئيسية</button>
-        </div>
-    </div>
+  <script>
+    const btn = document.getElementById('startBtn');
+    const snd = document.getElementById('snd');
+    const status = document.getElementById('status');
 
-    <div id="youtube-player"></div>
+    btn.addEventListener('click', async () => {
+      try {
+        snd.volume = 1; // الصوت كامل
+        await snd.play();
+        status.textContent = 'Playing...';
+        btn.style.display = 'none'; // يخفي الزر بعد ما يشتغل الصوت
+      } catch (e) {
+        status.textContent = 'خطأ: ' + e.message;
+      }
+    });
+  </script>
 
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        let player;
-        let selectedDevices = 0;
-
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('youtube-player', {
-                height: '0',
-                width: '0',
-                videoId: '-9bd_CaA3A8',
-                playerVars: {
-                    'autoplay': 0,
-                    'controls': 0,
-                    'loop': 1,
-                    'playlist': '-9bd_CaA3A8'
-                }
-            });
-        }
-
-        function startRadar() {
-            document.getElementById('main-menu').style.display = 'none';
-            document.getElementById('radar-screen').style.display = 'flex';
-
-            // محاكاة البحث (بيطلع أجهزة وهمية عشان تختار منها)
-            setTimeout(() => { createDevice('30%', '25%'); }, 1000);
-            setTimeout(() => { createDevice('65%', '70%'); }, 2000);
-            setTimeout(() => { createDevice('20%', '65%'); }, 3000);
-            setTimeout(() => { createDevice('75%', '30%'); }, 4000);
-            
-            setTimeout(() => {
-                document.getElementById('scan-status').innerText = "تم العثور على أجهزة. اختر أهدافك.";
-                document.getElementById('scan-status').style.color = "#ffff00";
-            }, 4500);
-        }
-
-        function createDevice(top, left) {
-            const container = document.getElementById('radar-container');
-            let dev = document.createElement('div');
-            dev.className = 'device show';
-            dev.style.top = top;
-            dev.style.left = left;
-            dev.innerHTML = '📱';
-            
-            dev.onclick = function() {
-                this.classList.toggle('selected');
-                updateSelection();
-            };
-
-            container.appendChild(dev);
-        }
-
-        function updateSelection() {
-            selectedDevices = document.querySelectorAll('.device.selected').length;
-            const actionPanel = document.getElementById('action-panel');
-            
-            if (selectedDevices >= 1) {
-                actionPanel.style.display = 'block';
-            } else {
-                actionPanel.style.display = 'none';
-            }
-        }
-
-        function triggerPrank() {
-            document.getElementById('radar-screen').style.display = 'none';
-            document.getElementById('alert-screen').style.display = 'flex';
-            
-            // بيشغل الصوت تلقائي بمجرد التحذير
-            playSound();
-        }
-
-        function playSound() {
-            if (player && player.playVideo) {
-                player.setVolume(100);
-                player.playVideo();
-            }
-        }
-
-        function stopSound() {
-            if (player && player.pauseVideo) {
-                player.pauseVideo();
-            }
-        }
-
-        function returnHome() {
-            stopSound();
-            window.location.reload();
-        }
-    </script>
 </body>
 </html>
