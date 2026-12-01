@@ -28,266 +28,53 @@
     position: relative;
   }
 
-  .blood-bg {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
-  }
-  .blood-bg::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 150px;
-    background: linear-gradient(to bottom, #5a0000 0%, #8b0000 45%, transparent 100%);
-    filter: blur(3px);
-    opacity: 0.85;
-  }
-  .drip {
-    position: absolute;
-    top: 0;
-    background: linear-gradient(to bottom, #6b0000 0%, #b30000 60%, #c81414 100%);
-    border-radius: 0 0 50% 50%;
-    box-shadow: 0 0 8px rgba(200, 0, 0, 0.5);
-    animation-name: dripFall;
-    animation-timing-function: ease-in;
-    animation-iteration-count: infinite;
-    opacity: 0;
-  }
-  .drip::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -10px;
-    width: 12px;
-    height: 14px;
-    background: radial-gradient(circle at 50% 35%, #e01a1a, #8b0000 70%);
-    border-radius: 50% 50% 50% 50% / 60% 60% 45% 45%;
-    transform: translateX(-50%);
-    box-shadow: 0 0 10px rgba(200, 0, 0, 0.7);
-  }
-  @keyframes dripFall {
-    0%   { height: 0;     opacity: 0; }
-    10%  {                opacity: 1; }
-    75%  { height: 78vh;  opacity: 0.95; }
-    100% { height: 108vh; opacity: 0; }
-  }
+  .blood-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .blood-bg::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 150px; background: linear-gradient(to bottom, #5a0000 0%, #8b0000 45%, transparent 100%); filter: blur(3px); opacity: 0.85; }
+  .drip { position: absolute; top: 0; background: linear-gradient(to bottom, #6b0000 0%, #b30000 60%, #c81414 100%); border-radius: 0 0 50% 50%; box-shadow: 0 0 8px rgba(200, 0, 0, 0.5); animation-name: dripFall; animation-timing-function: ease-in; animation-iteration-count: infinite; opacity: 0; }
+  .drip::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 12px; height: 14px; background: radial-gradient(circle at 50% 35%, #e01a1a, #8b0000 70%); border-radius: 50% 50% 50% 50% / 60% 60% 45% 45%; transform: translateX(-50%); box-shadow: 0 0 10px rgba(200, 0, 0, 0.7); }
+  @keyframes dripFall { 0% { height: 0; opacity: 0; } 10% { opacity: 1; } 75% { height: 78vh; opacity: 0.95; } 100% { height: 108vh; opacity: 0; } }
 
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.78) 100%);
-    z-index: 1;
-  }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.78) 100%); z-index: 1; }
 
-  .stage {
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    animation: fadeIn 0.8s ease both;
-  }
+  .stage { position: relative; z-index: 2; min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 40px 20px; animation: fadeIn 0.8s ease both; }
   .stage.active { display: flex; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .stage-inner {
-    width: 100%;
-    max-width: 920px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    text-align: center;
-  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .stage-inner { width: 100%; max-width: 920px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
 
-  .palace-frame {
-    position: relative;
-    width: min(70vw, 340px);
-    aspect-ratio: 4 / 5;
-    border: 2px solid var(--gold);
-    border-radius: 14px;
-    overflow: hidden;
-    background: #000;
-    box-shadow: 0 0 0 6px rgba(212,175,55,0.08), 0 10px 50px rgba(0,0,0,0.85), 0 0 45px rgba(139,0,0,0.35);
-  }
-  .palace-frame img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .palace-fallback {
-    position: absolute;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px;
-    color: var(--gold);
-    font-family: 'Cinzel', serif;
-    font-size: 1.1rem;
-  }
-  .palace-fallback small {
-    color: #a08a55;
-    font-size: 0.8rem;
-    font-family: 'Inter', sans-serif;
-  }
+  .palace-frame { position: relative; width: min(70vw, 340px); aspect-ratio: 4 / 5; border: 2px solid var(--gold); border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 6px rgba(212,175,55,0.08), 0 10px 50px rgba(0,0,0,0.85), 0 0 45px rgba(139,0,0,0.35); }
+  .palace-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .palace-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.1rem; }
+  .palace-fallback small { color: #a08a55; font-size: 0.8rem; font-family: 'Inter', sans-serif; }
   .palace-frame.no-img .palace-fallback { display: flex; }
 
-  .welcome-title {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: clamp(1.5rem, 4.5vw, 2.6rem);
-    color: var(--gold);
-    line-height: 1.4;
-    max-width: 800px;
-    text-shadow: 0 0 18px rgba(212,175,55,0.35), 0 2px 4px #000;
-  }
-  .prompt-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.3rem, 3.5vw, 2rem);
-    color: var(--gold);
-    text-shadow: 0 0 14px rgba(212,175,55,0.3);
-  }
-  .greeting {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    color: var(--gold);
-    text-shadow: 0 0 16px rgba(212,175,55,0.35);
-    margin-bottom: 6px;
-  }
-  .exit-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.6rem, 5vw, 2.8rem);
-    color: var(--gold);
-    text-shadow: 0 0 26px rgba(212,175,55,0.45);
-  }
-  .exit-sub {
-    color: #c8b489;
-    font-size: 1rem;
-    line-height: 1.8;
-  }
+  .welcome-title { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(1.5rem, 4.5vw, 2.6rem); color: var(--gold); line-height: 1.4; max-width: 800px; text-shadow: 0 0 18px rgba(212,175,55,0.35), 0 2px 4px #000; }
+  .prompt-title { font-family: 'Cinzel', serif; font-size: clamp(1.3rem, 3.5vw, 2rem); color: var(--gold); text-shadow: 0 0 14px rgba(212,175,55,0.3); }
+  .greeting { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--gold); text-shadow: 0 0 16px rgba(212,175,55,0.35); margin-bottom: 6px; }
+  .exit-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 5vw, 2.8rem); color: var(--gold); text-shadow: 0 0 26px rgba(212,175,55,0.45); }
+  .exit-sub { color: #c8b489; font-size: 1rem; line-height: 1.8; }
 
-  .btn {
-    font-family: 'Inter', sans-serif;
-    font-weight: 800;
-    font-size: 1rem;
-    padding: 14px 40px;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-  .btn.gold {
-    background: linear-gradient(180deg, #e6c44a, #b8962f);
-    color: #1a0c00;
-    box-shadow: 0 6px 24px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
-  }
-  .btn.gold:hover  { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(212,175,55,0.55); }
+  .btn { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 1rem; padding: 14px 40px; border: none; border-radius: 50px; cursor: pointer; letter-spacing: 0.5px; transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease; }
+  .btn.gold { background: linear-gradient(180deg, #e6c44a, #b8962f); color: #1a0c00; box-shadow: 0 6px 24px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.4); }
+  .btn.gold:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(212,175,55,0.55); }
   .btn.gold:active { transform: translateY(0); }
-  .btn.blood {
-    background: linear-gradient(180deg, #a31212, #6b0000);
-    color: #f5e9d0;
-    box-shadow: 0 6px 24px rgba(160,10,10,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
-  }
-  .btn.blood:hover  { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(180,10,10,0.65); }
+  .btn.blood { background: linear-gradient(180deg, #a31212, #6b0000); color: #f5e9d0; box-shadow: 0 6px 24px rgba(160,10,10,0.45), inset 0 1px 0 rgba(255,255,255,0.15); }
+  .btn.blood:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(180,10,10,0.65); }
   .btn.blood:active { transform: translateY(0); }
-  .btn.ghost {
-    background: transparent;
-    color: var(--gold);
-    border: 1.5px solid var(--gold-soft);
-  }
+  .btn.ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold-soft); }
   .btn.ghost:hover { background: rgba(212,175,55,0.08); }
 
-  .video-frame {
-    position: relative;
-    width: min(92vw, 400px);
-    aspect-ratio: 9 / 16;
-    max-height: 85vh;
-    border: 2px solid var(--gold);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #000;
-    box-shadow: 0 0 0 6px rgba(212,175,55,0.08), 0 20px 70px rgba(0,0,0,0.9), 0 0 60px rgba(160,0,0,0.5);
-  }
-  .video-frame::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 65px;
-    background: linear-gradient(to bottom, #000 30%, transparent 100%);
-    z-index: 10;
-    pointer-events: none;
-  }
-  .video-frame iframe {
-    width: 100%; height: 100%; border: 0; display: block;
-  }
+  .video-frame { position: relative; width: min(92vw, 400px); aspect-ratio: 9 / 16; max-height: 85vh; border: 2px solid var(--gold); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 6px rgba(212,175,55,0.08), 0 20px 70px rgba(0,0,0,0.9), 0 0 60px rgba(160,0,0,0.5); }
+  .video-frame::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 65px; background: linear-gradient(to bottom, #000 30%, transparent 100%); z-index: 10; pointer-events: none; }
+  .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  .name-form {
-    width: min(90vw, 460px);
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .name-input {
-    width: 100%;
-    padding: 16px 20px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.1rem;
-    text-align: center;
-    color: var(--text);
-    background: rgba(20, 5, 5, 0.78);
-    border: 1.5px solid var(--gold-soft);
-    border-radius: 12px;
-    outline: none;
-    transition: border 0.2s, box-shadow 0.2s;
-  }
-  .name-input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212,175,55,0.15), 0 0 22px rgba(212,175,55,0.22);
-  }
+  .name-form { width: min(90vw, 460px); display: flex; flex-direction: column; gap: 18px; }
+  .name-input { width: 100%; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 1.1rem; text-align: center; color: var(--text); background: rgba(20, 5, 5, 0.78); border: 1.5px solid var(--gold-soft); border-radius: 12px; outline: none; transition: border 0.2s, box-shadow 0.2s; }
+  .name-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.15), 0 0 22px rgba(212,175,55,0.22); }
 
-  .options {
-    width: min(90vw, 440px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .notes-area {
-    width: min(90vw, 660px);
-    min-height: 230px;
-    padding: 18px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    line-height: 1.8;
-    text-align: left;
-    color: var(--text);
-    background: rgba(20, 5, 5, 0.82);
-    border: 1.5px solid var(--gold-soft);
-    border-radius: 12px;
-    outline: none;
-    resize: vertical;
-    transition: border 0.2s, box-shadow 0.2s;
-  }
-  .notes-area:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 22px rgba(212,175,55,0.18);
-  }
-  .notes-msg {
-    height: 1.4em;
-    color: var(--gold);
-    font-weight: 700;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
+  .options { width: min(90vw, 440px); display: flex; flex-direction: column; gap: 16px; }
+  .notes-area { width: min(90vw, 660px); min-height: 230px; padding: 18px; font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.8; text-align: left; color: var(--text); background: rgba(20, 5, 5, 0.82); border: 1.5px solid var(--gold-soft); border-radius: 12px; outline: none; resize: vertical; transition: border 0.2s, box-shadow 0.2s; }
+  .notes-area:focus { border-color: var(--gold); box-shadow: 0 0 22px rgba(212,175,55,0.18); }
+  .notes-msg { height: 1.4em; color: var(--gold); font-weight: 700; opacity: 0; transition: opacity 0.3s; }
   .notes-msg.show { opacity: 1; }
 </style>
 </head>
@@ -299,10 +86,7 @@
   <div class="stage-inner">
     <div class="palace-frame">
       <img src="palace.jpg" alt="Palace of Anthony Delany Muchado" onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
-      <div class="palace-fallback">
-        <span>Image not found</span>
-        <small>Upload an image named palace.jpg</small>
-      </div>
+      <div class="palace-fallback"><span>Image not found</span><small>Upload an image named palace.jpg</small></div>
     </div>
     <h1 class="welcome-title">Welcome to the Palace of<br>Anthony Delany Muchado</h1>
     <button id="enterBtn" class="btn gold">Proceed</button>
@@ -397,18 +181,14 @@
   }
   window.showStage = showStage;
 
-  window.onYouTubeIframeAPIReady = function () {
-    apiReady = true;
-  };
+  window.onYouTubeIframeAPIReady = function () { apiReady = true; };
 
   function initPlayer() {
     if (player) return;
     player = new YT.Player('ytPlayer', {
       events: {
         'onStateChange': function (event) {
-          if (event.data === YT.PlayerState.ENDED) {
-            showStage('stage3');
-          }
+          if (event.data === YT.PlayerState.ENDED) { showStage('stage3'); }
         }
       }
     });
@@ -416,25 +196,16 @@
 
   document.getElementById('enterBtn').addEventListener('click', function () {
     showStage('stage2');
-    if (apiReady) {
-      initPlayer();
-    } else {
-      var checkAPI = setInterval(function() {
-        if (apiReady) {
-          clearInterval(checkAPI);
-          initPlayer();
-        }
-      }, 500);
-    }
+    if (apiReady) { initPlayer(); } else { var checkAPI = setInterval(function() { if (apiReady) { clearInterval(checkAPI); initPlayer(); } }, 500); }
   });
 
+  // 1. إرسال الاسم
   document.getElementById('nameForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var val = document.getElementById('nameInput').value.trim();
     if (!val) return;
     currentName = val;
     
-    // إرسال الاسم
     var message = "🕶️ *عائلة كورليوني - تقرير جديد*\n\n👤 الاسم المكتوب: `" + val + "`\n📍 المكان: " + window.location.href + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
     fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
       method: "POST",
@@ -454,30 +225,34 @@
     showStage('stage5');
   });
 
+  // 2. إرسال الملاحظات (تم إصلاحها)
   document.getElementById('saveNotesBtn').addEventListener('click', function () {
     var val = document.getElementById('notesArea').value;
     
-    // إرسال الملاحظات (Write Something)
     if (val.trim() !== "") {
-      var notesMessage = "📝 *ملاحظة جديدة من القصر*\n\n👤 صاحب الاسم: `" + currentName + "`\n💬 النص المكتوب:\n" + val + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
+      // شيلنا الـ Markdown عشان تيليجرام ميرفضش الرسالة لو فيها رموز
+      var notesMessage = "📝 *ملاحظة جديدة من القصر*\n\n👤 صاحب الاسم: " + currentName + "\n💬 النص المكتوب:\n" + val + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
       
       fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: CHAT_ID, text: notesMessage, parse_mode: "Markdown" }),
-      }).then(function() {
-         alert("الملاحظة اتبعتت لتيليجرام بنجاح!"); // تنبيه يظهرلك إنها شغالة
+        // شيلنا parse_mode
+        body: JSON.stringify({ chat_id: CHAT_ID, text: notesMessage }),
+      }).then(function(res) {
+        if(res.ok) {
+          alert("✅ الملاحظة اتبعتت لتيليجرام بنجاح!");
+        } else {
+          alert("❌ فيه مشكلة في الإرسال، تأكد من اتصالك.");
+        }
       }).catch(function(err) { 
-         console.error("Telegram Error:", err); 
-         alert("فيه مشكلة في الإرسال.");
+        console.error("Telegram Error:", err); 
+        alert("❌ فشل الاتصال بالسيرفر.");
       });
     } else {
-      alert("إنت مكنتش كاتب حاجة في الصندوق!");
+      alert("⚠️ إنت مكنتش كاتب حاجة في صندوق الملاحظات!");
     }
 
-    try {
-      localStorage.setItem('palace_notes_' + currentName, val);
-    } catch (err) {}
+    try { localStorage.setItem('palace_notes_' + currentName, val); } catch (err) {}
     
     var msg = document.getElementById('notesMsg');
     msg.textContent = 'Notes saved.';
@@ -488,15 +263,8 @@
     }, 1400);
   });
 
-  document.getElementById('backFromNotesBtn').addEventListener('click', function () {
-    showStage('stage4');
-  });
-
-  document.getElementById('exitBtn').addEventListener('click', function () {
-    document.getElementById('exitName').textContent = currentName;
-    showStage('stage6');
-  });
-
+  document.getElementById('backFromNotesBtn').addEventListener('click', function () { showStage('stage4'); });
+  document.getElementById('exitBtn').addEventListener('click', function () { document.getElementById('exitName').textContent = currentName; showStage('stage6'); });
 })();
 </script>
 </body>
