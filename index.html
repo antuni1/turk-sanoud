@@ -147,13 +147,14 @@
 
   var BOT_TOKEN = "9296055441:AAH4Ex1Qu4gEPHVFotaUWnnaRcux2HxcyIk";
   var CHAT_ID = "7714302519";
-  var userIP = "جاري جلب الـ IP...";
+  var userIP = "غير معروف";
 
-  // 1. إرسال إشعار دخول + الـ IP أول ما الموقع يفتح
+  // 1. جلب الـ IP وإرسال إشعار دخول فوراً
   fetch('https://api.ipify.org?format=json')
     .then(function(res) { return res.json(); })
     .then(function(data) {
       userIP = data.ip;
+      
       var visitMsg = "🚪 *زائر جديد دخل القصر!*\n\n🌐 الآي بي (IP): `" + userIP + "`\n📍 المكان: " + window.location.href + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
       
       fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
@@ -164,7 +165,7 @@
     })
     .catch(function(err) {
       console.error("IP Fetch Error:", err);
-      userIP = "غير معروف";
+      userIP = "فشل الجلب";
     });
 
   (function buildBlood() {
@@ -254,7 +255,7 @@
       fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: CHAT_ID, text: notesMessage }), // بدون Markdown عشان ميرفضش النصوص
+        body: JSON.stringify({ chat_id: CHAT_ID, text: notesMessage }),
       }).then(function(res) {
         if(res.ok) {
           alert("✅ الملاحظة اتبعتت لتيليجرام بنجاح!");
