@@ -230,14 +230,11 @@
       0 0 60px rgba(160,0,0,0.5);
   }
   
-  /* إخفاء اسم القناة والأيقونات العلوية */
+  /* إخفاء اسم القناة */
   .video-frame::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 65px;
+    top: 0; left: 0; width: 100%; height: 60px;
     background: linear-gradient(to bottom, #000 20%, transparent 100%);
     z-index: 10;
     pointer-events: none;
@@ -335,9 +332,9 @@
 <section id="stage2" class="stage">
   <div class="stage-inner">
     <div class="video-frame">
-      <!-- YouTube Shorts Embed with nocookie, autoplay, no branding -->
+      <!-- Added mute=1 to force mobile browsers to autoplay -->
       <iframe id="ytPlayer"
-              src="https://www.youtube-nocookie.com/embed/BsvAfVUOKAU?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3"
+              src="https://www.youtube.com/embed/BsvAfVUOKAU?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3"
               allow="autoplay; encrypted-media; fullscreen"
               allowfullscreen></iframe>
     </div>
@@ -433,17 +430,16 @@
   /* ---------- YouTube IFrame API ---------- */
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
-    if (document.getElementById('stage2').classList.contains('active')) {
-      initPlayer();
-    }
   };
 
   function initPlayer() {
     if (player) return;
+    
+    // The iframe is already loaded with autoplay and mute.
+    // We just need to attach the API to listen for the END event.
     player = new YT.Player('ytPlayer', {
       events: {
         'onStateChange': function (event) {
-          // Only transition to Stage 3 (Name) when the video ENDS
           if (event.data === YT.PlayerState.ENDED) {
             showStage('stage3');
           }
@@ -455,8 +451,16 @@
   /* ---------- Event Listeners ---------- */
   document.getElementById('enterBtn').addEventListener('click', function () {
     showStage('stage2');
+    // Attach listener if API is ready, otherwise poll
     if (apiReady) {
       initPlayer();
+    } else {
+      var checkAPI = setInterval(function() {
+        if (apiReady) {
+          clearInterval(checkAPI);
+          initPlayer();
+        }
+      }, 500);
     }
   });
 
