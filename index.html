@@ -230,21 +230,12 @@
       0 0 60px rgba(160,0,0,0.5);
   }
   
-  /* الطبقة السوداء الصلبة لإخفاء اسم القناة والأيقونات العلوية */
-  .video-frame::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
+  .video-frame video {
     width: 100%;
-    height: 60px;
+    height: 100%;
+    display: block;
+    object-fit: cover;
     background: #000;
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  .video-frame iframe {
-    width: 100%; height: 100%; border: 0; display: block;
   }
 
   /* ===== Forms ===== */
@@ -337,10 +328,11 @@
     <button id="finishVideoBtn" class="btn ghost" style="margin-bottom: 15px;">Finish the Video</button>
     
     <div class="video-frame">
-      <iframe id="ytPlayer"
-              src="https://www.youtube-nocookie.com/embed/-9bd_CaA3A8?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3"
-              allow="autoplay; encrypted-media; fullscreen"
-              allowfullscreen></iframe>
+      <!-- Local MP4 Video -->
+      <video id="localVideo" controls autoplay playsinline>
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
     </div>
   </div>
 </section>
@@ -391,8 +383,6 @@
   </div>
 </section>
 
-<!-- YouTube IFrame API Script -->
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function () {
   'use strict';
@@ -429,37 +419,18 @@
   }
   window.showStage = showStage;
 
-  /* ---------- YouTube API ---------- */
-  var player;
-  var apiReady = false;
-
-  window.onYouTubeIframeAPIReady = function () {
-    apiReady = true;
-    if (document.getElementById('stage2').classList.contains('active')) {
-      initPlayer();
-    }
-  };
-
-  function initPlayer() {
-    if (player) return;
-    player = new YT.Player('ytPlayer', {
-      events: {
-        'onStateChange': function (event) {
-          if (event.data === YT.PlayerState.ENDED) {
-            showStage('stage3');
-          }
-        }
-      }
-    });
-  }
-
   /* ---------- Event Listeners ---------- */
   document.getElementById('enterBtn').addEventListener('click', function () {
     showStage('stage2');
-    if (apiReady) {
-      initPlayer();
-    }
   });
+
+  // Video Ended Event
+  var vid = document.getElementById('localVideo');
+  if (vid) {
+    vid.addEventListener('ended', function() {
+      showStage('stage3');
+    });
+  }
 
   document.getElementById('finishVideoBtn').addEventListener('click', function () {
     showStage('stage3');
