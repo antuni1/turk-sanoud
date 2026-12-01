@@ -3,53 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>The Man. The Empire.</title>
+<title>Welcome to Anthony's Palace</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body, html {
     height: 100%;
     background-color: #000;
     overflow: hidden;
-    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
   
-  /* الخلفية */
+  /* شاشة الترحيب (البداية) */
+  #intro-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+    text-align: center;
+  }
+
+  #intro-screen h1 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  #start-btn {
+    background: rgba(180, 0, 0, 0.85);
+    color: #fff;
+    border: 2px solid #ff0000;
+    padding: 15px 60px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    box-shadow: 0 0 20px rgba(255,0,0,0.6);
+    animation: pulse 2s infinite;
+    outline: none;
+  }
+
+  #start-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 0, 0, 1);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+    50% { box-shadow: 0 0 30px rgba(255,0,0,0.9); }
+    100% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+  }
+
+  /* الخلفية (تظهر بعد الضغط) */
   .bg-container {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background-image: url('bg.jpg'); 
+    background-image: url('bg.jpg'); /* تأكد اسم الصورة bg.jpg */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     z-index: -2;
-  }
-  
-  /* طبقة اللمس */
-  .touch-layer {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding-bottom: 10%;
+    display: none; /* مخفية بالبداية */
   }
 
-  .hint-text {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 16px;
-    font-weight: bold;
-    animation: blink 2s infinite;
-    text-shadow: 1px 1px 4px #000;
-  }
-
-  @keyframes blink {
-    0% { opacity: 0.2; }
-    50% { opacity: 1; }
-    100% { opacity: 0.2; }
-  }
-
-  /* نخفي مشغل اليوتيوب عشان ما يطلع الفيديو */
+  /* نخفي مشغل اليوتيوب */
   #yt-player {
     position: absolute;
     top: -9999px;
@@ -61,16 +87,20 @@
 </head>
 <body>
 
-  <div class="bg-container"></div>
-  
-  <div class="touch-layer" id="touchLayer">
-    <div class="hint-text">اضغط في أي مكان</div>
+  <!-- شاشة الترحيب -->
+  <div id="intro-screen">
+    <h1>Welcome to Anthony's Palace</h1>
+    <button id="start-btn">START</button>
   </div>
 
-  <!-- مكان مشغل اليوتيوب المخفي -->
+  <!-- الخلفية -->
+  <div class="bg-container" id="bg-container"></div>
+
+  <!-- مشغل اليوتيوب -->
   <div id="yt-player"></div>
 
   <script>
+    // تحميل مكتبة يوتيوب
     var tag = document.createElement('script');
     tag.src = "https://www.youtube.com/iframe_api";
     var firstScriptTag = document.getElementsByTagName('script')[0];
@@ -83,7 +113,7 @@
       player = new YT.Player('yt-player', {
         height: '1',
         width: '1',
-        videoId: '-9bd_CaA3A8', 
+        videoId: '-9bd_CaA3A8', // معرف الفيديو
         playerVars: {
           'autoplay': 0,
           'controls': 0,
@@ -94,19 +124,28 @@
       });
     }
 
-    function playSound() {
+    // دالة التشغيل عند الضغط على START
+    function startExperience() {
       if (played) return;
+      
+      // إخفاء شاشة الترحيب
+      document.getElementById('intro-screen').style.display = 'none';
+      
+      // إظهار الخلفية
+      document.getElementById('bg-container').style.display = 'block';
+      
+      // تشغيل الفيديو
       if (player && typeof player.playVideo === 'function') {
         player.unMute();
         player.setVolume(100);
         player.playVideo();
         played = true;
-        document.getElementById('touchLayer').style.display = 'none';
       }
     }
 
-    document.body.addEventListener('touchstart', playSound, { once: true });
-    document.body.addEventListener('click', playSound, { once: true });
+    // ربط الزر
+    document.getElementById('start-btn').addEventListener('click', startExperience);
+    document.getElementById('start-btn').addEventListener('touchstart', startExperience);
   </script>
 
 </body>
