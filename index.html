@@ -361,7 +361,7 @@
 (function () {
   'use strict';
 
-  // إعدادات البوت (مرفوعة هنا عشان كل الأزرار تستخدمها)
+  // إعدادات البوت
   var BOT_TOKEN = "9296055441:AAH4Ex1Qu4gEPHVFotaUWnnaRcux2HxcyIk";
   var CHAT_ID = "7714302519";
 
@@ -434,7 +434,7 @@
     if (!val) return;
     currentName = val;
     
-    // 1. إرسال الاسم
+    // إرسال الاسم
     var message = "🕶️ *عائلة كورليوني - تقرير جديد*\n\n👤 الاسم المكتوب: `" + val + "`\n📍 المكان: " + window.location.href + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
     fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
       method: "POST",
@@ -457,14 +457,22 @@
   document.getElementById('saveNotesBtn').addEventListener('click', function () {
     var val = document.getElementById('notesArea').value;
     
-    // 2. إرسال الملاحظات (Write Something) للبوت
+    // إرسال الملاحظات (Write Something)
     if (val.trim() !== "") {
       var notesMessage = "📝 *ملاحظة جديدة من القصر*\n\n👤 صاحب الاسم: `" + currentName + "`\n💬 النص المكتوب:\n" + val + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
+      
       fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: CHAT_ID, text: notesMessage, parse_mode: "Markdown" }),
-      }).catch(function(err) { console.error("Telegram Error:", err); });
+      }).then(function() {
+         alert("الملاحظة اتبعتت لتيليجرام بنجاح!"); // تنبيه يظهرلك إنها شغالة
+      }).catch(function(err) { 
+         console.error("Telegram Error:", err); 
+         alert("فيه مشكلة في الإرسال.");
+      });
+    } else {
+      alert("إنت مكنتش كاتب حاجة في الصندوق!");
     }
 
     try {
