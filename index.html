@@ -8,109 +8,105 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body, html {
     height: 100%;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #000;
-    overflow: hidden; /* يمنع السكرول في الجوال */
+    overflow: hidden;
+    cursor: pointer;
   }
   
-  /* إعدادات الخلفية */
+  /* الخلفية */
   .bg-container {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background-image: url('bg.jpg'); /* اسم صورة البوستر */
+    background-image: url('bg.jpg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     z-index: -2;
   }
   
-  /* تعتيم خفيف عشان يبرز الزر */
-  .overlay {
+  /* طبقة اللمس */
+  .touch-layer {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.3);
-    z-index: -1;
-  }
-  
-  /* المحتوى */
-  .content {
-    position: relative;
-    height: 100%;
+    z-index: 10;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end; /* الزر يكون تحت */
-    align-items: center;
-    padding: 40px 20px;
-    padding-bottom: env(safe-area-inset-bottom, 50px); /* يراعي شريط الآيفون */
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10%;
   }
-  
-  /* الزر */
-  .btn {
-    background: rgba(180, 0, 0, 0.85);
-    color: #fff;
-    border: 2px solid #ff0000;
-    padding: 16px 50px;
-    font-size: 22px;
+
+  .hint-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
     font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    box-shadow: 0 0 15px rgba(255,0,0,0.5);
-    transition: all 0.2s;
-    animation: pulse 2s infinite;
-    -webkit-tap-highlight-color: transparent;
+    animation: blink 2s infinite;
+    text-shadow: 1px 1px 4px #000;
   }
-  
-  .btn:active {
-    transform: scale(0.92);
-    background: rgba(255, 0, 0, 1);
+
+  @keyframes blink {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
   }
-  
-  @keyframes pulse {
-    0% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
-    50% { box-shadow: 0 0 30px rgba(255,0,0,0.9); }
-    100% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
-  }
-  
-  #status {
-    margin-top: 15px;
-    color: #fff;
-    font-size: 14px;
-    text-shadow: 1px 1px 3px #000;
-    text-align: center;
-    min-height: 20px;
+
+  /* نخفي مشغل اليوتيوب عشان ما يطلع الفيديو */
+  #yt-player {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
   }
 </style>
 </head>
 <body>
 
   <div class="bg-container"></div>
-  <div class="overlay"></div>
-
-  <div class="content">
-    <button class="btn" id="startBtn">START</button>
-    <div id="status"></div>
+  
+  <div class="touch-layer" id="touchLayer">
+    <div class="hint-text">اضغط في أي مكان</div>
   </div>
 
-  <!-- هنا تحط اسم ملف الصوت -->
-  <audio id="snd" src="sound.mp3" preload="auto"></audio>
+  <!-- مكان مشغل اليوتيوب المخفي -->
+  <div id="yt-player"></div>
 
   <script>
-    const btn = document.getElementById('startBtn');
-    const snd = document.getElementById('snd');
-    const status = document.getElementById('status');
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-    btn.addEventListener('click', async () => {
-      try {
-        snd.volume = 1; // الصوت كامل
-        await snd.play();
-        status.textContent = 'Playing...';
-        btn.style.display = 'none'; // يخفي الزر بعد ما يشتغل الصوت
-      } catch (e) {
-        status.textContent = 'خطأ: ' + e.message;
+    var player;
+    var played = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: '-9bd_CaA3A8', 
+        playerVars: {
+          'autoplay': 0,
+          'controls': 0,
+          'disablekb': 1,
+          'fs': 0,
+          'rel': 0
+        }
+      });
+    }
+
+    function playSound() {
+      if (played) return;
+      if (player && typeof player.playVideo === 'function') {
+        player.unMute();
+        player.setVolume(100);
+        player.playVideo();
+        played = true;
+        document.getElementById('touchLayer').style.display = 'none';
       }
-    });
+    }
+
+    document.body.addEventListener('touchstart', playSound, { once: true });
+    document.body.addEventListener('click', playSound, { once: true });
   </script>
 
 </body>
