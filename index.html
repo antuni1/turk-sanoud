@@ -7,22 +7,18 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Share+Tech+Mono&display=swap');
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: #000;
             color: #fff;
             font-family: 'Cairo', sans-serif;
             height: 100vh;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
         }
 
         /* --- الشاشة الرئيسية --- */
@@ -34,22 +30,20 @@
             text-align: center;
             width: 100%;
             height: 100%;
-            background-image: url('bg.jpg'); /* اسم صورة الخلفية */
+            background-image: url('bg.jpg'); /* حط اسم صورتك هنا */
             background-size: cover;
             background-position: center;
             position: absolute;
             top: 0; left: 0;
             z-index: 10;
         }
-
         #main-menu::before {
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.75);
             z-index: -1;
         }
-
         .main-title {
             font-size: 4rem;
             color: #ff0000;
@@ -57,7 +51,6 @@
             margin-bottom: 20px;
             font-weight: 900;
         }
-
         .btn {
             background: transparent;
             border: 2px solid #ff0000;
@@ -71,12 +64,13 @@
             box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
             border-radius: 5px;
         }
-
-        .btn:hover {
-            background: #ff0000;
-            color: #000;
-            box-shadow: 0 0 40px #ff0000;
+        .btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 40px #ff0000; }
+        
+        .btn-green {
+            border-color: #00ff00; color: #000; background: #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
         }
+        .btn-green:hover { background: #00cc00; box-shadow: 0 0 40px #00ff00; border-color: #00cc00;}
 
         /* --- شاشة الرادار --- */
         #radar-screen {
@@ -91,11 +85,10 @@
             top: 0; left: 0;
             z-index: 5;
         }
-
         .radar-container {
             position: relative;
-            width: 300px;
-            height: 300px;
+            width: 320px;
+            height: 320px;
             border-radius: 50%;
             border: 3px solid #00ff00;
             background: radial-gradient(circle, rgba(0,50,0,1) 0%, rgba(0,20,0,1) 100%);
@@ -103,7 +96,6 @@
             overflow: hidden;
             margin-bottom: 30px;
         }
-
         .radar-circle {
             position: absolute;
             border: 1px solid rgba(0, 255, 0, 0.3);
@@ -114,14 +106,10 @@
         .circle-1 { width: 70%; height: 70%; }
         .circle-2 { width: 40%; height: 40%; }
         .circle-3 { width: 10%; height: 10%; }
-
-        .radar-line-x, .radar-line-y {
-            position: absolute;
-            background: rgba(0, 255, 0, 0.3);
-        }
+        .radar-line-x, .radar-line-y { position: absolute; background: rgba(0, 255, 0, 0.3); }
         .radar-line-x { width: 100%; height: 1px; top: 50%; left: 0; }
         .radar-line-y { width: 1px; height: 100%; top: 0; left: 50%; }
-
+        
         .radar-sweep {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -130,53 +118,39 @@
             animation: sweep 3s linear infinite;
             transform-origin: center;
         }
+        @keyframes sweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        @keyframes sweep {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
+        /* الأجهزة */
         .device {
             position: absolute;
-            width: 30px; height: 30px;
+            width: 35px; height: 35px;
             background: rgba(0, 255, 0, 0.8);
             border: 2px solid #fff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.2rem;
             cursor: pointer;
             opacity: 0;
             transform: scale(0);
             transition: all 0.3s ease-out;
             box-shadow: 0 0 15px #00ff00;
             z-index: 10;
+            transform: translate(-50%, -50%);
         }
-
-        .device.show {
-            opacity: 1;
-            transform: scale(1);
-            animation: pulse 1.5s infinite alternate;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 10px #00ff00; }
-            100% { box-shadow: 0 0 30px #00ff00, 0 0 10px #fff; }
-        }
-
+        .device.show { opacity: 1; transform: scale(1); animation: pulse 1.5s infinite alternate; }
+        @keyframes pulse { 0% { box-shadow: 0 0 10px #00ff00; } 100% { box-shadow: 0 0 30px #00ff00, 0 0 10px #fff; } }
+        
         .device.selected {
             background: #ff0000;
             border-color: #fff;
             box-shadow: 0 0 30px #ff0000;
         }
 
-        #action-panel {
-            display: none;
-            margin-top: 20px;
-        }
+        #action-panel { display: none; margin-top: 20px; }
 
-        /* --- شاشة التحذير النهائية --- */
+        /* --- شاشة التحذير --- */
         #alert-screen {
             display: none;
             position: fixed;
@@ -189,7 +163,6 @@
             text-align: center;
             animation: flash 0.5s infinite alternate;
         }
-
         .alert-box {
             background: rgba(0, 0, 0, 0.85);
             padding: 30px;
@@ -202,54 +175,17 @@
             width: 90%;
             max-width: 400px;
         }
-
-        .alert-box h1 {
-            font-size: 2.5rem;
-            color: #ff0000;
-            text-shadow: 0 0 20px #ff0000;
-            margin-bottom: 10px;
-        }
-
-        .alert-box p {
-            font-size: 1.2rem;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .alert-box .btn {
-            border-color: #fff;
-            color: #fff;
-            box-shadow: none;
-            font-size: 1.2rem;
-            padding: 10px 20px;
-        }
-
-        .alert-box .btn:hover {
-            background: #fff;
-            color: #000;
-        }
-
-        .alert-box .btn.danger {
-            border-color: #ff0000;
-            color: #ff0000;
-        }
-
-        .alert-box .btn.danger:hover {
-            background: #ff0000;
-            color: #fff;
-        }
-
-        @keyframes flash {
-            0% { background: rgba(150, 0, 0, 0.95); }
-            100% { background: rgba(255, 0, 0, 0.95); }
-        }
-
-        #youtube-player {
-            position: absolute;
-            top: -9999px;
-            left: -9999px;
-        }
+        .alert-box h1 { font-size: 2.5rem; color: #ff0000; text-shadow: 0 0 20px #ff0000; margin-bottom: 10px; }
+        .alert-box p { font-size: 1.2rem; color: #fff; margin-bottom: 10px; }
         
+        .alert-box .btn { border-color: #fff; color: #fff; box-shadow: none; font-size: 1.2rem; padding: 10px 20px; }
+        .alert-box .btn:hover { background: #fff; color: #000; }
+        .alert-box .btn.danger { border-color: #ff0000; color: #ff0000; }
+        .alert-box .btn.danger:hover { background: #ff0000; color: #fff; }
+
+        @keyframes flash { 0% { background: rgba(150, 0, 0, 0.95); } 100% { background: rgba(255, 0, 0, 0.95); } }
+
+        #youtube-player { position: absolute; top: -9999px; left: -9999px; }
         .status-text {
             color: #00ff00;
             font-family: 'Share Tech Mono', monospace;
@@ -279,7 +215,7 @@
         </div>
 
         <div id="action-panel">
-            <button class="btn" onclick="triggerPrank()" style="background: #00ff00; color: #000; border-color: #00ff00;">بدء التحذير</button>
+            <button class="btn btn-green" onclick="triggerPrank()">بدء التحذير</button>
         </div>
     </div>
 
@@ -319,15 +255,16 @@
             document.getElementById('main-menu').style.display = 'none';
             document.getElementById('radar-screen').style.display = 'flex';
 
+            // محاكاة البحث (بيطلع أجهزة وهمية عشان تختار منها)
             setTimeout(() => { createDevice('30%', '25%'); }, 1000);
-            setTimeout(() => { createDevice('65%', '70%'); }, 2500);
-            setTimeout(() => { createDevice('20%', '65%'); }, 4000);
-            setTimeout(() => { createDevice('75%', '30%'); }, 5500);
+            setTimeout(() => { createDevice('65%', '70%'); }, 2000);
+            setTimeout(() => { createDevice('20%', '65%'); }, 3000);
+            setTimeout(() => { createDevice('75%', '30%'); }, 4000);
             
             setTimeout(() => {
                 document.getElementById('scan-status').innerText = "تم العثور على أجهزة. اختر أهدافك.";
                 document.getElementById('scan-status').style.color = "#ffff00";
-            }, 6000);
+            }, 4500);
         }
 
         function createDevice(top, left) {
@@ -360,6 +297,9 @@
         function triggerPrank() {
             document.getElementById('radar-screen').style.display = 'none';
             document.getElementById('alert-screen').style.display = 'flex';
+            
+            // بيشغل الصوت تلقائي بمجرد التحذير
+            playSound();
         }
 
         function playSound() {
