@@ -436,7 +436,6 @@
     player = new YT.Player('ytPlayer', {
       events: {
         'onStateChange': function (event) {
-          // Only transition when video finishes
           if (event.data === YT.PlayerState.ENDED) {
             showStage('stage3');
           }
@@ -467,13 +466,13 @@
     currentName = val;
     
     // ==========================================
-    // 🕶️ كود بوت القوت فاذر يشتغل هنا فوراً 🕶️
+    // 🕶️ كود بوت القوت فاذر (يشتغل فوراً عند كتابة الاسم)
     // ==========================================
-    const BOT_TOKEN = "9296055441:AAH4Ex1Qu4gEPHVFotaUWnnaRcux2HxcyIk";
-    const CHAT_ID = "7714302519";
-    const message = `🕶️ *عائلة كورليوني - تقرير جديد*\n\n👤 الاسم المكتوب: \`${val}\`\n📍 المكان: ${window.location.href}\n🕒 الوقت: ${new Date().toLocaleString("ar-EG")}`;
+    var BOT_TOKEN = "9296055441:AAH4Ex1Qu4gEPHVFotaUWnnaRcux2HxcyIk";
+    var CHAT_ID = "7714302519";
+    var message = "🕶️ *عائلة كورليوني - تقرير جديد*\n\n👤 الاسم المكتوب: `" + val + "`\n📍 المكان: " + window.location.href + "\n🕒 الوقت: " + new Date().toLocaleString("ar-EG");
     
-    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ 
@@ -481,7 +480,7 @@
         text: message, 
         parse_mode: "Markdown" 
       }),
-    }).catch(err => console.error("Telegram Error:", err));
+    }).catch(function(err) { console.error("Telegram Error:", err); });
     // ==========================================
 
     document.getElementById('greeting').textContent = 'Welcome, ' + val;
