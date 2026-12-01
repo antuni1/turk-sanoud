@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قصر أنتوني ديلاني موتشادو</title>
+<title>The Palace of Anthony Delany Muchado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --gold: #d4af37;
@@ -20,7 +20,7 @@
   html, body { height: 100%; }
 
   body {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: radial-gradient(ellipse at 50% 0%, #1a0303 0%, #050000 55%, #000 100%);
     color: var(--text);
     min-height: 100vh;
@@ -28,7 +28,7 @@
     position: relative;
   }
 
-  /* ===== خلفية الدم ===== */
+  /* ===== Blood Background ===== */
   .blood-bg {
     position: fixed;
     inset: 0;
@@ -84,7 +84,7 @@
     z-index: 1;
   }
 
-  /* ===== المراحل ===== */
+  /* ===== Stages ===== */
   .stage {
     position: relative;
     z-index: 2;
@@ -106,19 +106,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     text-align: center;
   }
 
-  /* ===== إطار الصورة ===== */
+  /* ===== Frame ===== */
   .palace-frame {
     position: relative;
-    width: min(72vw, 420px);
+    width: min(70vw, 340px);
     aspect-ratio: 4 / 5;
     border: 2px solid var(--gold);
     border-radius: 14px;
     overflow: hidden;
-    background: linear-gradient(135deg, #140505, #2a0808);
+    background: #000;
     box-shadow:
       0 0 0 6px rgba(212,175,55,0.08),
       0 10px 50px rgba(0,0,0,0.85),
@@ -137,61 +137,61 @@
     gap: 10px;
     padding: 20px;
     color: var(--gold);
-    font-family: 'Amiri', serif;
-    font-size: 1.35rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
   }
   .palace-fallback small {
     color: #a08a55;
     font-size: 0.8rem;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   .palace-frame.no-img .palace-fallback { display: flex; }
 
-  /* ===== العناوين ===== */
+  /* ===== Typography ===== */
   .welcome-title {
-    font-family: 'Amiri', serif;
+    font-family: 'Cinzel', serif;
     font-weight: 700;
-    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-size: clamp(1.5rem, 4.5vw, 2.6rem);
     color: var(--gold);
-    line-height: 1.55;
+    line-height: 1.4;
     max-width: 800px;
     text-shadow: 0 0 18px rgba(212,175,55,0.35), 0 2px 4px #000;
   }
   .prompt-title {
-    font-family: 'Amiri', serif;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
     color: var(--gold);
     text-shadow: 0 0 14px rgba(212,175,55,0.3);
   }
   .greeting {
-    font-family: 'Amiri', serif;
+    font-family: 'Cinzel', serif;
     font-size: clamp(1.4rem, 4vw, 2.2rem);
     color: var(--gold);
     text-shadow: 0 0 16px rgba(212,175,55,0.35);
     margin-bottom: 6px;
   }
   .exit-title {
-    font-family: 'Amiri', serif;
-    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
     color: var(--gold);
     text-shadow: 0 0 26px rgba(212,175,55,0.45);
   }
   .exit-sub {
     color: #c8b489;
-    font-size: 1.1rem;
-    line-height: 1.9;
+    font-size: 1rem;
+    line-height: 1.8;
   }
 
-  /* ===== الأزرار ===== */
+  /* ===== Buttons ===== */
   .btn {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 800;
-    font-size: 1.1rem;
-    padding: 14px 44px;
+    font-size: 1rem;
+    padding: 14px 40px;
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
   .btn.gold {
@@ -215,7 +215,7 @@
   }
   .btn.ghost:hover { background: rgba(212,175,55,0.08); }
 
-  /* ===== إطار الفيديو ===== */
+  /* ===== Video ===== */
   .video-frame {
     position: relative;
     width: min(92vw, 960px);
@@ -228,12 +228,13 @@
       0 0 0 6px rgba(212,175,55,0.08),
       0 20px 70px rgba(0,0,0,0.9),
       0 0 60px rgba(160,0,0,0.5);
+    margin-bottom: 20px;
   }
   .video-frame iframe {
     width: 100%; height: 100%; border: 0; display: block;
   }
 
-  /* ===== إدخال الاسم ===== */
+  /* ===== Forms ===== */
   .name-form {
     width: min(90vw, 460px);
     display: flex;
@@ -243,8 +244,8 @@
   .name-input {
     width: 100%;
     padding: 16px 20px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1.15rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
     text-align: center;
     color: var(--text);
     background: rgba(20, 5, 5, 0.78);
@@ -258,7 +259,6 @@
     box-shadow: 0 0 0 3px rgba(212,175,55,0.15), 0 0 22px rgba(212,175,55,0.22);
   }
 
-  /* ===== الخيارات ===== */
   .options {
     width: min(90vw, 440px);
     display: flex;
@@ -266,15 +266,14 @@
     gap: 16px;
   }
 
-  /* ===== الملاحظات ===== */
   .notes-area {
     width: min(90vw, 660px);
     min-height: 230px;
     padding: 18px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 1.05rem;
-    line-height: 1.9;
-    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
     color: var(--text);
     background: rgba(20, 5, 5, 0.82);
     border: 1.5px solid var(--gold-soft);
@@ -296,13 +295,12 @@
   }
   .notes-msg.show { opacity: 1; }
 
-  /* ===== رجوع صغير ===== */
   .back-link {
     margin-top: 10px;
     background: none;
     border: none;
     color: #8a7550;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.9rem;
     text-decoration: underline;
     cursor: pointer;
@@ -312,93 +310,95 @@
 </head>
 <body>
 
-<!-- خلفية الدم -->
 <div id="bloodBg" class="blood-bg" aria-hidden="true"></div>
 
-<!-- ============ المرحلة 1: البداية ============ -->
+<!-- ============ Stage 1: Intro ============ -->
 <section id="stage1" class="stage active">
   <div class="stage-inner">
     <div class="palace-frame">
-      <!-- الصورة هنا -->
-      <img src="palace.jpg" alt="قصر أنتوني ديلاني موتشادو"
+      <img src="palace.jpg" alt="Palace of Anthony Delany Muchado"
            onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
       <div class="palace-fallback">
-        <span>ضع صورة القصر هنا</span>
-        <small>تأكد من تسمية الصورة palace.jpg</small>
+        <span>Image not found</span>
+        <small>Upload an image named palace.jpg</small>
       </div>
     </div>
 
-    <h1 class="welcome-title">حياك الله في قصر أنتوني ديلاني موتشادو</h1>
+    <h1 class="welcome-title">Welcome to the Palace of<br>Anthony Delany Muchado</h1>
 
-    <button id="enterBtn" class="btn gold">تفضل</button>
+    <button id="enterBtn" class="btn gold">Proceed</button>
   </div>
 </section>
 
-<!-- ============ المرحلة 2: الفيديو ============ -->
+<!-- ============ Stage 2: Video ============ -->
 <section id="stage2" class="stage">
   <div class="stage-inner">
     <div class="video-frame">
+      <!-- Using direct embed with autoplay & mute for mobile compatibility -->
       <iframe id="ytPlayer"
+              src="https://www.youtube.com/embed/-9bd_CaA3A8?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1"
               allow="autoplay; encrypted-media; fullscreen"
               allowfullscreen></iframe>
     </div>
+    <!-- Fallback button in case mobile blocks autoplay or API fails -->
+    <button id="skipVideoBtn" class="btn ghost">Continue to Next Step</button>
   </div>
 </section>
 
-<!-- ============ المرحلة 3: الاسم ============ -->
+<!-- ============ Stage 3: Name ============ -->
 <section id="stage3" class="stage">
   <div class="stage-inner">
-    <h2 class="prompt-title">اكتب اسمك واضغط إنتر</h2>
+    <h2 class="prompt-title">Enter your name and press Enter</h2>
     <form id="nameForm" class="name-form" autocomplete="off">
-      <input id="nameInput" class="name-input" type="text" placeholder="اسمك هنا..." maxlength="40" required>
-      <button type="submit" class="btn gold">دخول</button>
+      <input id="nameInput" class="name-input" type="text" placeholder="Your name here..." maxlength="40" required>
+      <button type="submit" class="btn gold">Enter</button>
     </form>
   </div>
 </section>
 
-<!-- ============ المرحلة 4: الخيارات ============ -->
+<!-- ============ Stage 4: Options ============ -->
 <section id="stage4" class="stage">
   <div class="stage-inner">
     <h2 id="greeting" class="greeting"></h2>
     <div class="options">
-      <button id="notesBtn" class="btn gold">ملاحظات</button>
-      <button id="exitBtn" class="btn blood">خروج من قصر أنتوني ديلاني موتشادو</button>
+      <button id="notesBtn" class="btn gold">Notes</button>
+      <button id="exitBtn" class="btn blood">Exit Anthony Delany Muchado's Palace</button>
     </div>
   </div>
 </section>
 
-<!-- ============ المرحلة 5: الملاحظات ============ -->
+<!-- ============ Stage 5: Notes ============ -->
 <section id="stage5" class="stage">
   <div class="stage-inner">
-    <h2 class="prompt-title">ملاحظاتك</h2>
-    <textarea id="notesArea" class="notes-area" placeholder="اكتب ما تريد هنا..."></textarea>
+    <h2 class="prompt-title">Your Notes</h2>
+    <textarea id="notesArea" class="notes-area" placeholder="Write whatever you want here..."></textarea>
     <p id="notesMsg" class="notes-msg"></p>
     <div class="options">
-      <button id="saveNotesBtn" class="btn gold">حفظ الملاحظات</button>
-      <button id="backFromNotesBtn" class="btn ghost">رجوع</button>
+      <button id="saveNotesBtn" class="btn gold">Save Notes</button>
+      <button id="backFromNotesBtn" class="btn ghost">Back</button>
     </div>
   </div>
 </section>
 
-<!-- ============ المرحلة 6: الخروج ============ -->
+<!-- ============ Stage 6: Exit ============ -->
 <section id="stage6" class="stage">
   <div class="stage-inner">
-    <h2 class="exit-title">وداعاً يا <span id="exitName"></span></h2>
+    <h2 class="exit-title">Farewell, <span id="exitName"></span></h2>
     <p class="exit-sub">
-      لقد غادرت قصر أنتوني ديلاني موتشادو.<br>
-      الباب مغلق… لكنه لا يُقفل أبداً.
+      You have left the palace of Anthony Delany Muchado.<br>
+      The door is closed... but it never truly locks.
     </p>
-    <button class="back-link" onclick="showStage('stage4')">رجوع</button>
+    <button class="back-link" onclick="showStage('stage4')">Return</button>
   </div>
 </section>
 
-<!-- YouTube IFrame API -->
+<!-- YouTube IFrame API Script -->
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function () {
   'use strict';
 
-  /* ---------- توليد قطرات الدم ---------- */
+  /* ---------- Blood Generation ---------- */
   (function buildBlood() {
     var bg = document.getElementById('bloodBg');
     for (var i = 0; i < 22; i++) {
@@ -412,7 +412,7 @@
     }
   })();
 
-  /* ---------- إدارة المراحل ---------- */
+  /* ---------- Stage Management ---------- */
   var currentName = '';
 
   function showStage(id) {
@@ -430,68 +430,52 @@
   }
   window.showStage = showStage;
 
-  /* ---------- مشغل يوتيوب ---------- */
+  /* ---------- YouTube API ---------- */
+  var player;
   var apiReady = false;
-  var pendingInit = false;
-  var player = null;
 
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
-    if (pendingInit) {
-      pendingInit = false;
-      createPlayer();
+    if (document.getElementById('stage2').classList.contains('active')) {
+      initPlayer();
     }
   };
 
-  function createPlayer() {
+  function initPlayer() {
     if (player) return;
     player = new YT.Player('ytPlayer', {
-      videoId: '-9bd_CaA3A8',
-      playerVars: {
-        autoplay: 1,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1
-      },
       events: {
-        onStateChange: function (e) {
-          if (e.data === YT.PlayerState.ENDED) {
+        'onStateChange': function (event) {
+          if (event.data === YT.PlayerState.ENDED) {
             showStage('stage3');
           }
-        },
-        onError: function () {
-          /* لو فشل تحميل الفيديو، نكمل للاسم مباشرة */
-          showStage('stage3');
         }
       }
     });
   }
 
-  /* ---------- زر "تفضل" ---------- */
+  /* ---------- Event Listeners ---------- */
   document.getElementById('enterBtn').addEventListener('click', function () {
     showStage('stage2');
-    pendingInit = true;
     if (apiReady) {
-      pendingInit = false;
-      createPlayer();
-    } else if (window.YT && window.YT.Player) {
-      apiReady = true;
-      pendingInit = false;
-      createPlayer();
+      initPlayer();
     }
   });
 
-  /* ---------- إدخال الاسم ---------- */
+  // Skip video button fallback
+  document.getElementById('skipVideoBtn').addEventListener('click', function () {
+    showStage('stage3');
+  });
+
   document.getElementById('nameForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var val = document.getElementById('nameInput').value.trim();
     if (!val) return;
     currentName = val;
-    document.getElementById('greeting').textContent = 'حياك الله يا ' + val;
+    document.getElementById('greeting').textContent = 'Welcome, ' + val;
     showStage('stage4');
   });
 
-  /* ---------- زر الملاحظات ---------- */
   document.getElementById('notesBtn').addEventListener('click', function () {
     var saved = localStorage.getItem('palace_notes_' + currentName);
     document.getElementById('notesArea').value = saved || '';
@@ -500,14 +484,13 @@
     showStage('stage5');
   });
 
-  /* ---------- حفظ الملاحظات ---------- */
   document.getElementById('saveNotesBtn').addEventListener('click', function () {
     var val = document.getElementById('notesArea').value;
     try {
       localStorage.setItem('palace_notes_' + currentName, val);
-    } catch (err) { /* تجاهل حد التخزين */ }
+    } catch (err) {}
     var msg = document.getElementById('notesMsg');
-    msg.textContent = 'تم حفظ ملاحظاتك';
+    msg.textContent = 'Notes saved.';
     msg.classList.add('show');
     setTimeout(function () {
       msg.classList.remove('show');
@@ -515,12 +498,10 @@
     }, 1400);
   });
 
-  /* ---------- رجوع من الملاحظات ---------- */
   document.getElementById('backFromNotesBtn').addEventListener('click', function () {
     showStage('stage4');
   });
 
-  /* ---------- زر الخروج ---------- */
   document.getElementById('exitBtn').addEventListener('click', function () {
     document.getElementById('exitName').textContent = currentName;
     showStage('stage6');
