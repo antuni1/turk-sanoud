@@ -230,12 +230,21 @@
       0 0 60px rgba(160,0,0,0.5);
   }
   
-  .video-frame video {
+  /* إخفاء اسم القناة والأيقونات العلوية */
+  .video-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    background: #000;
+    height: 65px;
+    background: linear-gradient(to bottom, #000 20%, transparent 100%);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .video-frame iframe {
+    width: 100%; height: 100%; border: 0; display: block;
   }
 
   /* ===== Forms ===== */
@@ -326,10 +335,11 @@
 <section id="stage2" class="stage">
   <div class="stage-inner">
     <div class="video-frame">
-      <video id="localVideo" controls autoplay playsinline>
-        <source src="video.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+      <!-- YouTube Shorts Embed with nocookie, autoplay, no branding -->
+      <iframe id="ytPlayer"
+              src="https://www.youtube-nocookie.com/embed/BsvAfVUOKAU?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen></iframe>
     </div>
   </div>
 </section>
@@ -380,6 +390,8 @@
   </div>
 </section>
 
+<!-- YouTube IFrame API Script -->
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function () {
   'use strict';
@@ -400,6 +412,8 @@
 
   /* ---------- Stage Management ---------- */
   var currentName = '';
+  var player;
+  var apiReady = false;
 
   function showStage(id) {
     var stages = document.querySelectorAll('.stage');
@@ -416,18 +430,35 @@
   }
   window.showStage = showStage;
 
+  /* ---------- YouTube IFrame API ---------- */
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    if (document.getElementById('stage2').classList.contains('active')) {
+      initPlayer();
+    }
+  };
+
+  function initPlayer() {
+    if (player) return;
+    player = new YT.Player('ytPlayer', {
+      events: {
+        'onStateChange': function (event) {
+          // Only transition to Stage 3 (Name) when the video ENDS
+          if (event.data === YT.PlayerState.ENDED) {
+            showStage('stage3');
+          }
+        }
+      }
+    });
+  }
+
   /* ---------- Event Listeners ---------- */
   document.getElementById('enterBtn').addEventListener('click', function () {
     showStage('stage2');
+    if (apiReady) {
+      initPlayer();
+    }
   });
-
-  // الفيديو لما يخلص بينقلك تلقائياً (ما فيه تخطي)
-  var vid = document.getElementById('localVideo');
-  if (vid) {
-    vid.addEventListener('ended', function() {
-      showStage('stage3');
-    });
-  }
 
   document.getElementById('nameForm').addEventListener('submit', function (e) {
     e.preventDefault();
