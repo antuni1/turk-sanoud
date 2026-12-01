@@ -230,15 +230,15 @@
       0 0 60px rgba(160,0,0,0.5);
   }
   
-  /* Overlay to hide YouTube channel name/avatar */
+  /* الطبقة السوداء الصلبة لإخفاء اسم القناة والأيقونات العلوية */
   .video-frame::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    height: 65px;
-    background: linear-gradient(to bottom, #000 30%, transparent 100%);
+    width: 100%;
+    height: 60px;
+    background: #000;
     z-index: 10;
     pointer-events: none;
   }
@@ -334,13 +334,11 @@
 <!-- ============ Stage 2: Video ============ -->
 <section id="stage2" class="stage">
   <div class="stage-inner">
-    <!-- Button above the video -->
     <button id="finishVideoBtn" class="btn ghost" style="margin-bottom: 15px;">Finish the Video</button>
     
     <div class="video-frame">
-      <!-- URL with no mute, youtube-nocookie to reduce tracking UI, modestbranding -->
       <iframe id="ytPlayer"
-              src="https://www.youtube-nocookie.com/embed/-9bd_CaA3A8?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&showinfo=0&iv_load_policy=3"
+              src="https://www.youtube-nocookie.com/embed/-9bd_CaA3A8?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3"
               allow="autoplay; encrypted-media; fullscreen"
               allowfullscreen></iframe>
     </div>
@@ -463,7 +461,6 @@
     }
   });
 
-  // Finish Video Button
   document.getElementById('finishVideoBtn').addEventListener('click', function () {
     showStage('stage3');
   });
