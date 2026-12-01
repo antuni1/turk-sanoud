@@ -325,9 +325,6 @@
 <!-- ============ Stage 2: Video ============ -->
 <section id="stage2" class="stage">
   <div class="stage-inner">
-    <!-- النص الجديد هنا -->
-    <button id="finishVideoBtn" class="btn ghost" style="margin-bottom: 15px;">اكمل المقطع للنهاية</button>
-    
     <div class="video-frame">
       <video id="localVideo" controls autoplay playsinline>
         <source src="video.mp4" type="video/mp4">
@@ -424,17 +421,13 @@
     showStage('stage2');
   });
 
-  // Video Ended Event
+  // الفيديو لما يخلص بينقلك تلقائياً (ما فيه تخطي)
   var vid = document.getElementById('localVideo');
   if (vid) {
     vid.addEventListener('ended', function() {
       showStage('stage3');
     });
   }
-
-  document.getElementById('finishVideoBtn').addEventListener('click', function () {
-    showStage('stage3');
-  });
 
   document.getElementById('nameForm').addEventListener('submit', function (e) {
     e.preventDefault();
